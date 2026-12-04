@@ -73,19 +73,6 @@
 .spin { animation: spin 0.9s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* Cor do pad */
-.colors { display: flex; flex-direction: column; gap: 8px; padding: 14px 18px 0; }
-.colors__row { display: flex; align-items: center; gap: 10px; }
-.colors__label { flex: 0 0 58px; font-size: 12px; color: var(--text-2); }
-.colors__swatches { display: flex; flex-wrap: wrap; gap: 5px; }
-.swatch {
-  position: relative; display: grid; place-items: center; width: 24px; height: 24px; padding: 0;
-  border-radius: 50%; border: 2px solid transparent; outline: 1px solid var(--line-3); outline-offset: -1px;
-}
-.swatch.is-on { border-color: var(--surface); box-shadow: 0 0 0 2px var(--text); }
-.swatch--none, .swatch--custom { background: var(--raised); color: var(--text-3); }
-.swatch--custom { cursor: pointer; overflow: hidden; }
-.swatch--custom input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 
 /* Sugestão de simplificar comando */
 .suggest {
@@ -94,7 +81,3 @@
 }
 .suggest code { font-family: var(--mono); font-size: 12px; padding: 1px 5px; border-radius: 4px; background: var(--bg); }
 .suggest .btn { align-self: flex-start; }
-.colors__summary { display: flex; align-items: center; gap: 8px; min-height: 32px; }
-.colors__summary .field { margin-right: 4px; }
-.colors__dot { width: 16px; height: 16px; border-radius: 50%; outline: 1px solid var(--line-3); outline-offset: 1px; }
-.colors__toggle { height: 32px; margin-left: auto; color: var(--accent); }

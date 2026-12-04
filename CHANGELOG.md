@@ -2,6 +2,11 @@
 
 Todas as mudanças relevantes do MIDITranslate. Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [1.1.1] — 2026-12-04
+
+### Corrigido
+- A cor passa a ser **do banco** (os 8 pads), como no StarryKey, e não de cada pad. Definida no topo do card de pads; as abas A/B/C mostram a cor de cada banco.
+
 ## [1.1.0] — 2026-12-04
 
 ### Novo
@@ -44,6 +49,7 @@ Remodelagem "MIDI Studio": multi-dispositivo, 14 conectores (OBS, Spotify, Disco
 
 Primeira versão funcional para o StarryKey 25: mapeamento de pads, knobs, botões e teclas; listener em segundo plano; bandeja e autostart. Tag `v0.1-starrykey`.
 
+[1.1.1]: https://github.com/Will-Ch4ps/MIDI-Translator/releases/tag/v1.1.1
 [1.1.0]: https://github.com/Will-Ch4ps/MIDI-Translator/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Will-Ch4ps/MIDI-Translator/releases/tag/v1.0.0
 [0.2.0]: https://github.com/Will-Ch4ps/MIDI-Translator/tree/v0.2-studio-archive

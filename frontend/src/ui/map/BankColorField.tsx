@@ -1,5 +1,5 @@
-import { useState } from "react";
 import { Ban, Pipette } from "lucide-react";
+import type { Bank } from "../../lib/layout";
 import type { PadColor } from "../../lib/types";
 
 const PALETTE = [
@@ -14,13 +14,31 @@ const PALETTE = [
   { hex: "#f2f2f7", name: "Branco" },
 ];
 
-type Props = { color?: PadColor; onChange: (color: PadColor) => void };
+/** Chave da cor no perfil: a cor é do banco inteiro (os 8 pads), como no StarryKey. */
+export const bankColorKey = (bank: Bank) => `BANK_${bank}`;
 
-/** Cor do pad na tela: o usuário escolhe a mesma que configurou no software do StarryKey. */
-export function PadColorField({ color = {}, onChange }: Props) {
-  const [open, setOpen] = useState(false);
+type SummaryProps = { bank: Bank; color?: PadColor; open: boolean; onToggle: () => void };
+
+/** "Cor do banco ● ● Mudar" no cabeçalho do card de pads. */
+export function BankColorSummary({ bank, color, open, onToggle }: SummaryProps) {
+  const dot = (hex: string) => <span className="bank-color__dot" style={{ background: hex }} />;
+  return (
+    <div className="bank-color">
+      <span className="hint">Cor do banco {bank}</span>
+      {color?.normal ? <>{dot(color.normal)}{dot(color.press ?? color.normal)}</> : <span className="hint">· sem cor</span>}
+      <button type="button" className="btn-link bank-color__toggle" aria-expanded={open} onClick={onToggle}>
+        {open ? "Fechar" : color?.normal ? "Mudar" : "Definir"}
+      </button>
+    </div>
+  );
+}
+
+type PickerProps = { color?: PadColor; onChange: (color: PadColor) => void };
+
+/** Paleta de cor normal e ao tocar do banco. */
+export function BankColorPicker({ color = {}, onChange }: PickerProps) {
   const set = (key: keyof PadColor, hex: string | undefined) => {
-    if (key === "normal" && !hex) return onChange({}); // sem cor normal = pad sem cor
+    if (key === "normal" && !hex) return onChange({}); // sem cor normal = banco sem cor
     onChange({ ...color, normal: color.normal ?? hex, [key]: hex });
   };
 
@@ -56,24 +74,11 @@ export function PadColorField({ color = {}, onChange }: Props) {
     </div>
   );
 
-  const dot = (hex?: string) => <span className={`colors__dot${hex ? "" : " is-empty"}`} style={hex ? { background: hex } : undefined} />;
-
   return (
     <div className="colors">
-      <div className="colors__summary">
-        <span className="field">Cor no teclado</span>
-        {color.normal ? <>{dot(color.normal)}{dot(color.press ?? color.normal)}</> : <span className="hint">sem cor</span>}
-        <button type="button" className="btn-link colors__toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-          {open ? "Fechar" : color.normal ? "Mudar" : "Definir"}
-        </button>
-      </div>
-      {open && (
-        <>
-          {row("normal", "Normal")}
-          {row("press", "Ao tocar")}
-          <span className="hint">Use a mesma cor do software da Donner: serve para reconhecer o pad aqui na tela.</span>
-        </>
-      )}
+      {row("normal", "Normal")}
+      {row("press", "Ao tocar")}
+      <span className="hint">Use as mesmas cores que o banco tem no software da Donner: vale para os 8 pads.</span>
     </div>
   );
 }

@@ -3,6 +3,7 @@ import type { AppState } from "../../state/useApp";
 import type { Bootstrap } from "../../lib/types";
 import { BANKS, buildModel, indexMappings, type Bank } from "../../lib/layout";
 import { PadGrid } from "./PadGrid";
+import { bankColorKey } from "./BankColorField";
 import { Knobs } from "./Knobs";
 import { Buttons } from "./Buttons";
 import { Piano } from "./Piano";
@@ -62,6 +63,7 @@ export function MapView({ app, data }: Props) {
                 aria-pressed={b === bank}
                 onClick={() => setBank(b)}
               >
+                {colors[bankColorKey(b)]?.normal && <span className="banks__dot" style={{ background: colors[bankColorKey(b)]?.normal }} />}
                 {b}
                 <span className="banks__count">{bankCount(b)}/{model.pads[b].length}</span>
               </button>
@@ -69,7 +71,14 @@ export function MapView({ app, data }: Props) {
           </div>
         </div>
 
-        <PadGrid pads={model.pads[bank]} bank={bank} index={index} colors={colors} {...live} />
+        <PadGrid
+          pads={model.pads[bank]}
+          bank={bank}
+          index={index}
+          color={colors[bankColorKey(bank)]}
+          onColor={(c) => void app.setColor(bankColorKey(bank), c)}
+          {...live}
+        />
         <div className="map__row">
           <Knobs knobs={model.knobs} values={app.midi.knobs} index={index} {...live} />
           <Buttons buttons={model.buttons} extras={model.extras} switches={app.midi.switches} index={index} {...live} />
@@ -78,7 +87,7 @@ export function MapView({ app, data }: Props) {
       </section>
 
       {control ? (
-        <Inspector key={control.id} control={control} mappings={index.get(control.id) ?? []} color={colors[control.id]} app={app} />
+        <Inspector key={control.id} control={control} mappings={index.get(control.id) ?? []} app={app} />
       ) : (
         <aside className="inspector inspector--empty">
           <p className="muted">Clique num pad, knob, botão ou tecla para configurar.</p>

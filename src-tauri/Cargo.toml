@@ -1,6 +1,6 @@
 [package]
 name = "miditranslate"
-version = "1.1.0"
+version = "1.1.1"
 description = "MIDITranslate desktop app"
 authors = ["MIDITranslate"]
 edition = "2021"

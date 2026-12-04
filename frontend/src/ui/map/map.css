@@ -94,3 +94,21 @@
   background: color-mix(in srgb, var(--pad-press) 28%, var(--raised));
   box-shadow: inset 4px 0 0 var(--pad-press), 0 0 0 3px color-mix(in srgb, var(--pad-press) 40%, transparent);
 }
+
+/* Cor do banco (espelha o LED do banco no StarryKey) */
+.bank-color { display: flex; align-items: center; gap: 8px; }
+.bank-color__dot { width: 14px; height: 14px; border-radius: 50%; outline: 1px solid var(--line-3); outline-offset: 1px; }
+.bank-color__toggle { height: 28px; color: var(--accent); font-size: 12px; }
+.colors { display: flex; flex-direction: column; gap: 8px; margin: -2px 0 14px; padding: 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }
+.colors__row { display: flex; align-items: center; gap: 10px; }
+.colors__label { flex: 0 0 64px; font-size: 12px; color: var(--text-2); }
+.colors__swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+.swatch {
+  position: relative; display: grid; place-items: center; width: 24px; height: 24px; padding: 0;
+  border-radius: 50%; border: 2px solid transparent; outline: 1px solid var(--line-3); outline-offset: -1px;
+}
+.swatch.is-on { border-color: var(--bg); box-shadow: 0 0 0 2px var(--text); }
+.swatch--none, .swatch--custom { background: var(--raised); color: var(--text-3); }
+.swatch--custom { cursor: pointer; overflow: hidden; }
+.swatch--custom input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.banks__dot { width: 8px; height: 8px; border-radius: 50%; }

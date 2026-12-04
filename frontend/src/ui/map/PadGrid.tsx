@@ -1,24 +1,31 @@
+import { useState } from "react";
 import type { Bank, MappingIndex } from "../../lib/layout";
 import type { Control, PadColor } from "../../lib/types";
+import { BankColorPicker, BankColorSummary } from "./BankColorField";
 import { ControlTile } from "./ControlTile";
 
 type Props = {
   pads: Control[];
   bank: Bank;
   index: MappingIndex;
-  colors: Record<string, PadColor>;
+  /** Cor do banco atual (vale para os 8 pads). */
+  color?: PadColor;
+  onColor: (color: PadColor) => void;
   active: Set<string>;
   selected: string;
   onSelect: (id: string) => void;
 };
 
-export function PadGrid({ pads, bank, index, colors, active, selected, onSelect }: Props) {
+export function PadGrid({ pads, bank, index, color, onColor, active, selected, onSelect }: Props) {
+  const [editing, setEditing] = useState(false);
+
   return (
     <div className="card">
       <div className="card__head">
         <h2 className="card__title">Pads · Banco {bank}</h2>
-        <span className="hint">O botão PAD BANK do teclado troca o banco aqui também</span>
+        <BankColorSummary bank={bank} color={color} open={editing} onToggle={() => setEditing((e) => !e)} />
       </div>
+      {editing && <BankColorPicker color={color} onChange={onColor} />}
       <div className="pads">
         {pads.map((pad, i) => (
           <ControlTile
@@ -28,7 +35,7 @@ export function PadGrid({ pads, bank, index, colors, active, selected, onSelect 
             mappings={index.get(pad.id) ?? []}
             selected={pad.id === selected}
             hit={active.has(pad.id)}
-            color={colors[pad.id]}
+            color={color}
             onSelect={onSelect}
           />
         ))}
