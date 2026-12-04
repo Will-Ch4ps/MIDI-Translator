@@ -2,16 +2,17 @@ import { useState, type CSSProperties } from "react";
 import { Play } from "lucide-react";
 import { isContinuous } from "../../lib/actions";
 import { describe, triggerOf } from "../../lib/layout";
-import type { Control, Mapping, Trigger } from "../../lib/types";
+import type { Control, Mapping, PadColor, Trigger } from "../../lib/types";
 import type { AppState } from "../../state/useApp";
 import { MappingEditor } from "./MappingEditor";
 import { SwitchState } from "./SwitchState";
+import { PadColorField } from "./PadColorField";
 import { isSwitch, triggersFor } from "./triggers";
 import "./inspector.css";
 
-type Props = { control: Control; mappings: Mapping[]; app: AppState };
+type Props = { control: Control; mappings: Mapping[]; color?: PadColor; app: AppState };
 
-export function Inspector({ control, mappings, app }: Props) {
+export function Inspector({ control, mappings, color, app }: Props) {
   const continuous = isContinuous(control);
   const switchLike = isSwitch(control);
   const options = triggersFor(control);
@@ -45,6 +46,7 @@ export function Inspector({ control, mappings, app }: Props) {
       </div>
 
       {switchLike && <SwitchState on={app.midi.switches[control.id]} />}
+      {control.type === "pad_bank" && <PadColorField color={color} onChange={(c) => void app.setColor(control.id, c)} />}
 
       {!continuous && (
         <div className="inspector__triggers">

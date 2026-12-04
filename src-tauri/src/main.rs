@@ -89,6 +89,14 @@ fn pick_file(kind: Option<String>) -> Option<String> {
 }
 
 #[tauri::command]
+fn pick_folder() -> Option<String> {
+    rfd::FileDialog::new()
+        .set_title("Selecione a pasta")
+        .pick_folder()
+        .map(|path| path.to_string_lossy().to_string())
+}
+
+#[tauri::command]
 fn pick_program_shortcut() -> Option<String> {
     let mut dialog = rfd::FileDialog::new()
         .set_title("Selecione atalho ou executavel")
@@ -137,6 +145,7 @@ fn main() {
             listener_stop,
             pick_file,
             pick_program_shortcut,
+            pick_folder,
             launch_context,
             autostart_status,
             autostart_set_enabled

@@ -39,6 +39,7 @@ export function MapView({ app, data }: Props) {
   }, [app.midi.noteSeq, app.midi.lastNote, base, count]);
 
   const control = model.byId.get(selected);
+  const colors = data.profile.colors ?? {};
   const mappedCount = new Set(data.profile.mappings.map((m) => m.control_id)).size;
   const bankCount = (b: Bank) => model.pads[b].filter((pad) => index.has(pad.id)).length;
   const live = { active: app.midi.active, selected, onSelect: setSelected };
@@ -68,7 +69,7 @@ export function MapView({ app, data }: Props) {
           </div>
         </div>
 
-        <PadGrid pads={model.pads[bank]} bank={bank} index={index} {...live} />
+        <PadGrid pads={model.pads[bank]} bank={bank} index={index} colors={colors} {...live} />
         <div className="map__row">
           <Knobs knobs={model.knobs} values={app.midi.knobs} index={index} {...live} />
           <Buttons buttons={model.buttons} extras={model.extras} switches={app.midi.switches} index={index} {...live} />
@@ -77,7 +78,7 @@ export function MapView({ app, data }: Props) {
       </section>
 
       {control ? (
-        <Inspector key={control.id} control={control} mappings={index.get(control.id) ?? []} app={app} />
+        <Inspector key={control.id} control={control} mappings={index.get(control.id) ?? []} color={colors[control.id]} app={app} />
       ) : (
         <aside className="inspector inspector--empty">
           <p className="muted">Clique num pad, knob, botão ou tecla para configurar.</p>

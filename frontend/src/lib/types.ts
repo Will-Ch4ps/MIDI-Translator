@@ -20,7 +20,15 @@ export type Mapping = {
   action: Action;
 };
 
-export type Profile = { name: string; device_name: string | null; mappings: Mapping[] };
+/** Cor de um controle, para a tela espelhar o aparelho (definida pelo usuário). */
+export type PadColor = { normal?: string; press?: string };
+
+export type Profile = {
+  name: string;
+  device_name: string | null;
+  mappings: Mapping[];
+  colors?: Record<string, PadColor>;
+};
 
 export type Bootstrap = {
   layout: { name: string; author: string; controls: Control[] };

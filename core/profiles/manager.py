@@ -15,12 +15,16 @@ class Profile:
     name: str
     device_name: str | None = None
     mappings: list[Mapping] = field(default_factory=list)
+    # Cor de cada controle, só para a interface espelhar o aparelho:
+    # {"PAD_A1": {"normal": "#ff3b30", "press": "#ffffff"}}
+    colors: dict[str, dict[str, str]] = field(default_factory=dict)
 
     def to_dict(self) -> dict:
         return {
             "name": self.name,
             "device_name": self.device_name,
             "mappings": [m.to_dict() for m in self.mappings],
+            "colors": self.colors,
         }
 
     @classmethod
@@ -29,6 +33,7 @@ class Profile:
             name=data.get("name", "default"),
             device_name=data.get("device_name"),
             mappings=[Mapping.from_dict(x) for x in data.get("mappings", [])],
+            colors={str(k): dict(v) for k, v in (data.get("colors") or {}).items() if isinstance(v, dict)},
         )
 
 

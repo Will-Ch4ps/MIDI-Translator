@@ -2,6 +2,15 @@
 
 Todas as mudanças relevantes do MIDITranslate. Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [1.1.0] — 2026-12-04
+
+### Novo
+- **Cores dos pads**: cor normal e ao tocar para cada pad, mostradas na tela para espelhar os LEDs configurados no StarryKey.
+- **Comando com pasta e sem terminal**: campo de pasta (com "Procurar…"), opção "Mostrar janela do terminal" e botão "Simplificar" para comandos `powershell -NoExit -Command "cd …; …"`.
+
+### Corrigido
+- Programas e comandos herdavam a pasta do MIDITranslate: jogos e launchers que gravam logs/dados na pasta atual criavam arquivos soltos dentro do projeto. Agora cada programa abre na própria pasta, e comandos sem pasta rodam na pasta do usuário.
+
 ## [1.0.0] — 2026-11-24
 
 Interface refeita do zero sobre o backend estável da 0.1.
@@ -35,6 +44,7 @@ Remodelagem "MIDI Studio": multi-dispositivo, 14 conectores (OBS, Spotify, Disco
 
 Primeira versão funcional para o StarryKey 25: mapeamento de pads, knobs, botões e teclas; listener em segundo plano; bandeja e autostart. Tag `v0.1-starrykey`.
 
+[1.1.0]: https://github.com/Will-Ch4ps/MIDI-Translator/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Will-Ch4ps/MIDI-Translator/releases/tag/v1.0.0
 [0.2.0]: https://github.com/Will-Ch4ps/MIDI-Translator/tree/v0.2-studio-archive
 [0.1.0]: https://github.com/Will-Ch4ps/MIDI-Translator/tree/v0.1-starrykey

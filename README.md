@@ -7,7 +7,7 @@
 Cada pad, knob, botão ou tecla pode abrir programas, rodar scripts e comandos,<br>
 disparar atalhos de teclado e controlar mídia e volume — com um clique para configurar.
 
-![Versão](https://img.shields.io/badge/versão-1.0.0-4DA3FF)
+![Versão](https://img.shields.io/badge/versão-1.1.0-4DA3FF)
 ![Plataforma](https://img.shields.io/badge/plataforma-Windows%2010%20%7C%2011-1A2029)
 ![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB)
 ![React](https://img.shields.io/badge/React-18-61DAFB)
@@ -22,6 +22,8 @@ disparar atalhos de teclado e controlar mídia e volume — com um clique para c
 - **Mapa visual do controlador** — pads, knobs, botões e piano desenhados como no aparelho, mostrando o que cada um faz.
 - **Seis tipos de ação** — abrir programa, rodar script (`.vbs`, `.ps1`, `.bat`, `.py`), comando, atalho de teclado ou sequência (macro), mídia (play/pause, próxima, anterior) e volume — geral ou de um programa específico.
 - **Escolha o programa sem caçar caminho** — lista dos programas abertos agora e busca entre os instalados no menu Iniciar. Apps da Microsoft Store usam um identificador estável, que não quebra quando o app atualiza.
+- **Comandos sem terminal** — rode um comando numa pasta (ex.: `npm start` em `D:\meu-app`) com ou sem janela de terminal. Comandos no formato `powershell -NoExit -Command "cd …; …"` são simplificados com um clique.
+- **Cores dos pads** — dê a cada pad a mesma cor (normal e ao tocar) que você configurou no StarryKey, para reconhecê-lo na tela.
 - **Quatro gatilhos por pad** — ao tocar, segurar, toque duplo e ao soltar; cada um com sua própria ação.
 - **Botões liga/desliga** — os botões A–D ficam ligados ou desligados, então têm duas regras: *ao ligar* e *ao desligar*. Para ações que já alternam sozinhas (mudo, play/pause), uma opção aplica a mesma ação nos dois.
 - **Tudo ao vivo** — pads acendem ao tocar, knobs mostram o nível, e a tela acompanha o banco de pads e a oitava do teclado.
@@ -71,6 +73,8 @@ O app fica em `src-tauri\target\release\miditranslate.exe`. Para abrir junto com
 - **Testar** executa a ação na hora, sem precisar do teclado.
 - No atalho de teclado, clique em **Gravar atalho** e aperte as teclas. Vários atalhos separados por vírgula (`ctrl+c, ctrl+v`) viram uma sequência.
 - No volume, `master` é o volume geral do Windows; para um programa, use o nome do processo (`spotify.exe`, `discord.exe`).
+- Para abrir um projeto sem terminal (ex.: um app Electron), use **Comando** com a **pasta** do projeto, o comando (`npm start`) e **Mostrar janela do terminal** desligado.
+- As cores dos pads são só da tela: o StarryKey não informa as cores configuradas nele, então escolha as mesmas em **Cor no teclado**.
 - Para vincular teclas de outra oitava, use as setas acima do piano — ou simplesmente toque a tecla: a tela acompanha.
 
 ![Botões liga/desliga com regras separadas](docs/images/botoes-liga-desliga.png)

@@ -1,6 +1,7 @@
 import { KIND_TAG, kindOf } from "../../lib/actions";
 import { primary } from "../../lib/layout";
-import type { Mapping } from "../../lib/types";
+import type { CSSProperties } from "react";
+import type { Mapping, PadColor } from "../../lib/types";
 
 type Props = {
   id: string;
@@ -11,15 +12,17 @@ type Props = {
   compact?: boolean;
   /** Botão liga/desliga: true/false quando o estado é conhecido. */
   switchOn?: boolean;
+  /** Cor configurada pelo usuário para espelhar o LED do aparelho. */
+  color?: PadColor;
   onSelect: (id: string) => void;
 };
 
 /** Um pad ou botão: número/nome em cima, o que ele faz embaixo. */
-export function ControlTile({ id, name, mappings, selected, hit, compact, switchOn, onSelect }: Props) {
+export function ControlTile({ id, name, mappings, selected, hit, compact, switchOn, color, onSelect }: Props) {
   const main = primary(mappings);
   const kind = kindOf(main);
   const extra = mappings.length - 1;
-  const cls = ["tile", compact && "tile--compact", !main && "tile--free", selected && "is-selected", hit && "is-hit", switchOn && "is-switched"]
+  const cls = ["tile", compact && "tile--compact", !main && "tile--free", selected && "is-selected", hit && "is-hit", switchOn && "is-switched", color?.normal && "has-color"]
     .filter(Boolean)
     .join(" ");
 
@@ -27,6 +30,7 @@ export function ControlTile({ id, name, mappings, selected, hit, compact, switch
     <button
       type="button"
       className={cls}
+      style={color?.normal ? ({ "--pad": color.normal, "--pad-press": color.press ?? color.normal } as CSSProperties) : undefined}
       aria-pressed={selected}
       aria-label={`${name}: ${main ? main.label || "sem nome" : "livre"}`}
       onClick={() => onSelect(id)}

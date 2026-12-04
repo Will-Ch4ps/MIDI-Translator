@@ -21,6 +21,14 @@ STORE_APP_TARGETS = {
     "spotify.exe": r"shell:AppsFolder\SpotifyAB.SpotifyMusic_zpdnekdrzrea0!Spotify",
 }
 
+HOME = str(Path.home())
+
+
+def _home_or_parent(target: str) -> str:
+    """Pasta de trabalho para abrir um programa: a dele mesmo, senão a do usuário."""
+    parent = Path(target).parent
+    return str(parent) if parent.is_dir() and str(parent) not in ("", ".") else HOME
+
 
 class ActionRunner:
     def __init__(self, keyboard, volume) -> None:
@@ -48,7 +56,13 @@ class ActionRunner:
         elif action_type == ActionType.APP_LAUNCH and event.pressed:
             self._run_launch(params)
         elif action_type == ActionType.COMMAND and event.pressed:
-            self._spawn(str(params.get("command", "")).strip(), shell=True)
+            cwd = str(params.get("cwd") or "").strip()
+            self._spawn(
+                str(params.get("command", "")).strip(),
+                shell=True,
+                cwd=cwd if cwd and Path(cwd).is_dir() else None,
+                hidden=bool(params.get("hidden")),
+            )
         elif action_type == ActionType.SCRIPT and event.pressed:
             self._run_script(params)
 
@@ -89,13 +103,13 @@ class ActionRunner:
         if suffix in SCRIPT_EXTS:
             self._run_script({"path": target, "args": " ".join(args)})
         elif suffix == ".lnk" or (Path(target).exists() and not args):
-            os.startfile(target)
+            os.startfile(target, cwd=_home_or_parent(target))
         else:
-            if self._spawn([target, *args]):
+            if self._spawn([target, *args], cwd=_home_or_parent(target)):
                 return
             if Path(target).exists() and not args:
                 try:
-                    os.startfile(target)
+                    os.startfile(target, cwd=_home_or_parent(target))
                     return
                 except Exception as exc:  # noqa: BLE001
                     print(f"[runner] startfile fallback failed for {target}: {exc}", file=sys.stderr, flush=True)
@@ -157,14 +171,21 @@ class ActionRunner:
             return STORE_APP_TARGETS["spotify.exe"]
         return target
 
-    def _spawn(self, args, *, shell: bool = False, cwd: str | None = None, detached: bool = True) -> bool:
+    def _spawn(
+        self, args, *, shell: bool = False, cwd: str | None = None, detached: bool = True, hidden: bool = False
+    ) -> bool:
         if not args:
             return False
         creation = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
-        if detached:
+        if hidden:
+            # Console oculto herdado pelos filhos (npm, node…); janelas de app (Electron etc.) aparecem normal.
+            creation |= getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        elif detached:
             creation |= getattr(subprocess, "DETACHED_PROCESS", 0)
         try:
-            subprocess.Popen(args, shell=shell, creationflags=creation, cwd=cwd)
+            # Nunca herdar a pasta do MIDITranslate: programas que gravam logs/dados na pasta
+            # atual (jogos, launchers) criavam arquivos soltos dentro do projeto.
+            subprocess.Popen(args, shell=shell, creationflags=creation, cwd=cwd or HOME)
             return True
         except Exception as exc:  # noqa: BLE001
             print(f"[runner] failed to spawn {args}: {exc}", file=sys.stderr, flush=True)

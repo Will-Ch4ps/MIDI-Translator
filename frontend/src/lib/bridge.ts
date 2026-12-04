@@ -7,6 +7,7 @@ import type {
   ListenerStatus,
   ProgramCatalog,
   Mapping,
+  PadColor,
   Profile,
   RuntimeEvent,
   TargetInspection,
@@ -37,6 +38,8 @@ const STOPPED: ListenerStatus = { running: false, port: null, profile: null, lay
 export const bridge = {
   bootstrap: () => call<Bootstrap>("bootstrap"),
   saveMapping: (profile: string, mapping: Mapping) => call<Profile>("save_mapping", { profile, mapping }),
+  setColor: (profile: string, control_id: string, color: PadColor) =>
+    call<Profile>("set_color", { profile, control_id, ...color }),
   deleteMapping: (profile: string, control_id: string, trigger?: string) =>
     call<Profile>("delete_mapping", { profile, control_id, trigger }),
   testAction: (action: Action, is_continuous = false) => call("test_action", { action, is_continuous }),
@@ -47,6 +50,7 @@ export const bridge = {
 
   pickFile: (kind: "app_launch" | "script") => native<string | null>("pick_file", { kind }, null),
   pickProgram: () => native<string | null>("pick_program_shortcut", {}, null),
+  pickFolder: () => native<string | null>("pick_folder", {}, null),
 
   listenerStatus: () => native("listener_status", {}, STOPPED),
   listenerStart: (port: string, profile: string, layout: string) =>

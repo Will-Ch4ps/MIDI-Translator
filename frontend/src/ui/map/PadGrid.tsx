@@ -1,17 +1,18 @@
 import type { Bank, MappingIndex } from "../../lib/layout";
-import type { Control } from "../../lib/types";
+import type { Control, PadColor } from "../../lib/types";
 import { ControlTile } from "./ControlTile";
 
 type Props = {
   pads: Control[];
   bank: Bank;
   index: MappingIndex;
+  colors: Record<string, PadColor>;
   active: Set<string>;
   selected: string;
   onSelect: (id: string) => void;
 };
 
-export function PadGrid({ pads, bank, index, active, selected, onSelect }: Props) {
+export function PadGrid({ pads, bank, index, colors, active, selected, onSelect }: Props) {
   return (
     <div className="card">
       <div className="card__head">
@@ -27,6 +28,7 @@ export function PadGrid({ pads, bank, index, active, selected, onSelect }: Props
             mappings={index.get(pad.id) ?? []}
             selected={pad.id === selected}
             hit={active.has(pad.id)}
+            color={colors[pad.id]}
             onSelect={onSelect}
           />
         ))}

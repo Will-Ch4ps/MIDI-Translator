@@ -31,6 +31,10 @@ export type Form = {
   path: string;
   args: string;
   command: string;
+  /** Pasta onde o comando roda (vazio = pasta do usuário). */
+  cwd: string;
+  /** Rodar sem janela de terminal. */
+  hidden: boolean;
   combo: string;
   media: MediaOp;
   volumeOp: VolumeOp;
@@ -39,7 +43,7 @@ export type Form = {
 };
 
 export const emptyForm = (): Form => ({
-  label: "", path: "", args: "", command: "", combo: "",
+  label: "", path: "", args: "", command: "", cwd: "", hidden: true, combo: "",
   media: "play", volumeOp: "up", target: "master", step: 4,
 });
 
@@ -69,6 +73,8 @@ export function formFrom(mapping?: Mapping): Form {
   form.path = text("path");
   form.args = text("args");
   form.command = text("command");
+  form.cwd = text("cwd");
+  form.hidden = params.hidden === true; // comandos antigos não tinham a opção: continuam com terminal
   form.combo = type === "macro" && Array.isArray(params.steps)
     ? params.steps.map((step) => String((step as { combo?: unknown }).combo ?? "")).join(", ")
     : text("combo");
@@ -89,7 +95,9 @@ export function toAction(kind: Kind, form: Form, continuous: boolean): Action | 
         ? { type: "script", params: { path: form.path.trim(), args: form.args.trim() } }
         : null;
     case "command":
-      return form.command.trim() ? { type: "command", params: { command: form.command.trim(), shell: true } } : null;
+      return form.command.trim()
+        ? { type: "command", params: { command: form.command.trim(), shell: true, cwd: form.cwd.trim(), hidden: form.hidden } }
+        : null;
     case "key": {
       const combos = splitCombos(form.combo);
       if (combos.length === 0) return null;

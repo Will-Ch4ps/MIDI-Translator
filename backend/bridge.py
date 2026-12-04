@@ -148,6 +148,30 @@ def swap_mappings(payload: dict[str, Any]) -> dict[str, Any]:
     return profile.to_dict()
 
 
+def set_color(payload: dict[str, Any]) -> dict[str, Any]:
+    """Cor de um controle na interface (normal / ao tocar). Sem cores = remove."""
+    import re
+
+    _devices, profiles = _services()
+    profile = profiles.load(str(payload.get("profile") or "default"))
+    control_id = str(payload.get("control_id") or "")
+    if not control_id:
+        raise ValueError("missing control_id")
+
+    hex_color = re.compile(r"^#[0-9a-fA-F]{6}$")
+    color = {
+        key: str(payload[key]).lower()
+        for key in ("normal", "press")
+        if payload.get(key) and hex_color.match(str(payload[key]))
+    }
+    if color:
+        profile.colors[control_id] = color
+    else:
+        profile.colors.pop(control_id, None)
+    profiles.save(profile)
+    return profile.to_dict()
+
+
 def list_audio_targets(_payload: dict[str, Any]) -> dict[str, Any]:
     from core.input.volume import discover_audio_catalog
 
@@ -256,6 +280,7 @@ COMMANDS = {
     "save_mapping": save_mapping,
     "delete_mapping": delete_mapping,
     "swap_mappings": swap_mappings,
+    "set_color": set_color,
     "list_audio_targets": list_audio_targets,
     "list_running_programs": list_running_programs,
     "list_programs": list_programs,
@@ -265,7 +290,7 @@ COMMANDS = {
 
 
 # Comandos que podem gravar o perfil (bootstrap remove vínculos de controles inexistentes).
-PROFILE_WRITERS = {"bootstrap", "save_mapping", "delete_mapping", "swap_mappings"}
+PROFILE_WRITERS = {"bootstrap", "save_mapping", "delete_mapping", "swap_mappings", "set_color"}
 
 
 def _mappable_controls(layout) -> set[str]:

@@ -1,6 +1,7 @@
 import type { Form, Kind, MediaOp } from "../../lib/actions";
 import { PathField } from "./fields/PathField";
 import { ProgramPicker } from "./fields/ProgramPicker";
+import { CommandFields } from "./fields/CommandFields";
 import { KeyField } from "./fields/KeyField";
 import { VolumeFields } from "./fields/VolumeFields";
 
@@ -39,18 +40,7 @@ export function KindFields({ kind, form, set, continuous }: Props) {
         </>
       );
     case "command":
-      return (
-        <label className="field">
-          Comando
-          <textarea
-            className="input input--mono"
-            rows={4}
-            value={form.command}
-            placeholder={'Ex.: powershell -NoExit -Command "cd D:\\projeto; npm run dev"'}
-            onChange={(e) => set({ command: e.target.value })}
-          />
-        </label>
-      );
+      return <CommandFields form={form} set={set} />;
     case "key":
       return <KeyField value={form.combo} onChange={(combo) => set({ combo })} />;
     case "media":

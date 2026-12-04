@@ -81,3 +81,16 @@
 .tile__led { width: 8px; height: 8px; border-radius: 50%; background: var(--line-3); }
 .tile__led.is-on { background: var(--ok); box-shadow: 0 0 0 3px rgba(61, 214, 140, 0.2); }
 .tile.is-switched:not(.is-selected) { border-color: rgba(61, 214, 140, 0.55); }
+
+/* Cor do pad (espelha o LED configurado no StarryKey) */
+.tile.has-color {
+  background: linear-gradient(100deg, color-mix(in srgb, var(--pad) 16%, transparent), transparent 55%), var(--raised);
+  box-shadow: inset 4px 0 0 var(--pad);
+}
+.tile.has-color.tile--free { background: linear-gradient(100deg, color-mix(in srgb, var(--pad) 12%, transparent), transparent 55%); }
+.tile.has-color.is-selected { box-shadow: inset 4px 0 0 var(--pad), 0 0 0 3px rgba(77, 163, 255, 0.18); }
+.tile.has-color.is-hit {
+  border-color: var(--pad-press);
+  background: color-mix(in srgb, var(--pad-press) 28%, var(--raised));
+  box-shadow: inset 4px 0 0 var(--pad-press), 0 0 0 3px color-mix(in srgb, var(--pad-press) 40%, transparent);
+}
